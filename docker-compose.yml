@@ -1,0 +1,20 @@
+services:
+  jenkins:
+    image: jenkins/jenkins:lts
+    privileged: true
+    user: root
+    ports:
+      - "8081:8080"
+      - "50000:50000"
+    container_name: jenkins-tp01-I4A
+    volumes:
+      - "D:/Home/I4A/jenkins_home:/var/jenkins_home"
+
+  laravel-agent:
+    build: ./laravel-agent
+    image: i4a/jenkins-agent:latest
+    container_name: jenkins-laravel-agent-I4A
+    environment:
+      - JENKINS_URL=http://jenkins:8080
+      - JENKINS_AGENT_NAME=laravel-agent-I4A
+      - JENKINS_AGENT_SSH_PUBKEY=ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDEugw2m3rhhM32s1Vx/xHyZL9TSD1j4H+wKd5R0Z6e0w+3/ItRiD+90KxNv8hh481wA1KoWi3A2kmiZorFekiY/+JSiO98teiw3E3/ZVAAM99d8eJjW2/LUobWK79JqIjXR4KTpuj/CZ/5jWC+mc1G9mST2jQB2xxy1T9nJua5laPCfc1m6xUskKn48GPIFjk+ksEUX+Su43Mxr/HJUUeZTne1EOAKXN8rQa7lt2wuBRYn6jeU99YISj+iJh+e5GwCxx7Z4wv3mwSYnERtcgu+vvsOpfKzZZp261eoQ/lpzWvLtxqeTxOecvvHNXIk5ehToxNNZPG8llCTWVnDFVg8Tr8qvOqunZDA1syPcZ5uWMbxuQLfgHoB1XgGDDyXAbh795EY7+c7o/KID0ed1ZiTxXRlujuV247JswOx3I0ZszSodls3RJZoqBxHv9YcKnjpJcmNK3zP0eCC5GvkRIgYEspj//lNSLIWa882NiJ9TvcgutDMfLlQLAJr75uHN+IPwtW4xKYdk9SFpy+bVCSq/b+u0FbEwNYltf3GE0/ivhqpCw3phlftVeBeVi/NOoD5Zfk0Un+6CJDAohCRO3SQMQZp0416v3eW/cpRRq3IoJyTK0kt6t2+mxaiTEnPAER2/ZaLahgMUddiu9LypvcbUkswZhm5DyaCBsJPe9uEGQ== root@7b38ca68185e
